@@ -81,20 +81,20 @@ Run this cURL command in your terminal (or use Postman):
 curl.exe -X POST https://www.linkedin.com/oauth/v2/accessToken \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=authorization_code" \
-  -d "code=AQSs9rV-QDSRRJlntLQTwrqxe8PujahwJeU056E4zPo5Dw79fiXz1wotqbjQohaH-etySJ22OL6TBh1m-Ob4tzsCzfTPW7KunynuOiwHYTcmNy8t6XFaMpp4GRxInzwkElG0uEl0nXGDx8M5oaEf_-eMh6BMyY5vXWgL1IpKUj66TKdohirMuDLQf4HpbyhTllqaIoDy2j_etqgZ7Yo" \
+  -d "code=AQSs9rV-QDSRRJlntLQTwrq8PujahwJeU056E4zPo5Dw79fiXz1wotqbjQohaH-etySJ22OL6TBh1m-Ob4tzsCzfTPW7KunynuOiwHYTcmNy8t6XFaMpp4GRxInzwkElG0uEl0nXGDx8M5oaEf_-eMh6BMyY5vXWgL1IpKUj66TKdohirMuDLQf4HpbyhTllqaIoDy2j_etqgZ7Yo" \
   -d "redirect_uri=http://localhost:8000/callback" \
-  -d "client_id=77s4bea56mqq9z" \
-  -d "client_secret=WPL_AP1.0XAcWxVrLkn5C9Ps.vBnnEg=="
+  -d "client_id=77s4bea56m9z" \
+  -d "client_secret=WPL_AP1.0XAcWxVrLkn5C.vBnnEg=="
 ```
 
 
 curl.exe -X POST https://www.linkedin.com/oauth/v2/accessToken
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=authorization_code" \
-  -d "code=AQSJYo1FHnNKbB1RhDN7rAxuefzR7uakQ9sA4HHatkkZpz4AWK3S3pMYphBw-pNpEimCBsBEQurzL77CAqjVMpm9mlLNPnd1a8HtcOF1KHGo7LxgPxh--43LtUsUyDp6pA02zTqwcn0qaVNVr9Z9co2SVWr7g4ZpmzF8-TL7rtCRF2wkx3zLfUhYkVLjhqmnwkQ5SYlxkwSUL5Iskf8" \
+  -d "code=AQSJYo1FHnNKbB1RhDN7rAxuefzR7uakQ9sA4HHatkkZpz4AWK3S3pMYphBw-pNpEimCBsBEQurzL77CAqjVMpm9mlLNPnd1a8HtcOF1KHGo7Lxh--43LtUsUyDp6pA02zTqwcn0qaVNVr9Z9co2SVWr7g4ZpmzF8-TL7rtCRF2wkx3zLfUhYkVLjhqmnwkQ5SYlxkwSUL5Iskf8" \
   -d "redirect_uri=http://localhost:8000/callback" \
-  -d "client_id="77rla7g28z2h04" \
-  -d "client_secret=WPL_AP1.UVB1pHBc2yWLqZuz.yUjxUg=="
+  -d "client_id="77rla7g2804" \
+  -d "client_secret=WPL_AP1.U1pHBc2yWLqZuz.yUjxUg=="
 
 The response will look like:
 ```json
@@ -145,9 +145,9 @@ linkedin-agent/
 Create a file named `.env` in the same folder as `main.py`:
 
 ```env
-GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-LINKEDIN_ACCESS_TOKEN=AQXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-LINKEDIN_PERSON_URN=urn:li:person:xxxxxxxxxxx
+GROQ_API_KEY=
+LINKEDIN_ACCESS_TOKEN=
+LINKEDIN_PERSON_URN=urn:li:person:xxxxxxxx
 ```
 
 > ⚠️ **NEVER** commit `.env` to GitHub. Add it to `.gitignore`.
