@@ -1,0 +1,202 @@
+{
+  "name": "Auto Poster AI Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "auto-post",
+        "options": {}
+      },
+      "id": "18f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5c",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama3-70b-8192",
+        "messages": {
+          "message": [
+            {
+              "role": "system",
+              "content": "You are a social media expert. Generate a high-engagement post and a separate image prompt based on the user topic. Format your response as JSON: { \"text\": \"...\", \"image_prompt\": \"...\" }"
+            },
+            {
+              "role": "user",
+              "content": "={{$json.body.topic}}"
+            }
+          ]
+        },
+        "options": {
+          "response_format": {
+            "type": "json_object"
+          }
+        }
+      },
+      "id": "28f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5d",
+      "name": "Groq AI Generation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        300,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_GROQ_CREDENTIAL_ID",
+          "name": "Groq API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://pollinations.ai/p/{{encodeURIComponent($json.image_prompt)}}?width=1024&height=1024&seed=42&model=flux",
+        "responseFormat": "file",
+        "options": {}
+      },
+      "id": "38f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5e",
+      "name": "Generate Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Summarize for Twitter (max 280 chars)\nconst text = items[0].json.text;\nconst summary = text.length > 250 ? text.substring(0, 247) + '...' : text;\nreturn [{ json: { summary: summary } }];"
+      },
+      "id": "48f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5f",
+      "name": "Twitter Summarizer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        150
+      ]
+    },
+    {
+      "parameters": {
+        "text": "={{$node[\"Twitter Summarizer\"].json[\"summary\"]}}",
+        "additionalFields": {}
+      },
+      "id": "58f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5g",
+      "name": "Twitter (X) Post",
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 1,
+      "position": [
+        950,
+        150
+      ],
+      "credentials": {
+        "twitterOAuth1Api": {
+          "id": "YOUR_TWITTER_CRED_ID",
+          "name": "Twitter Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{$node[\"Groq AI Generation\"].json[\"text\"]}}",
+        "additionalFields": {}
+      },
+      "id": "68f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5h",
+      "name": "LinkedIn Post",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        950,
+        300
+      ],
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "YOUR_LINKEDIN_CRED_ID",
+          "name": "LinkedIn Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "={{$node[\"Groq AI Generation\"].json[\"text\"]}}",
+        "additionalFields": {}
+      },
+      "id": "78f7a6b8-8c1d-4e9a-9b2c-8d1e2f3a4b5i",
+      "name": "Facebook Page Post",
+      "type": "n8n-nodes-base.facebookPage",
+      "typeVersion": 1,
+      "position": [
+        950,
+        450
+      ],
+      "credentials": {
+        "facebookPageApi": {
+          "id": "YOUR_FACEBOOK_CRED_ID",
+          "name": "Facebook Page Account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Groq AI Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq AI Generation": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Twitter Summarizer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "LinkedIn Post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Facebook Page Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitter Summarizer": {
+      "main": [
+        [
+          {
+            "node": "Twitter (X) Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "v1"
+}
